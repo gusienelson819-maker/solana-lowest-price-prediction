@@ -27,6 +27,13 @@ if (!/^\$\d+\.\d{2}\b/.test(CALL)) {
   process.exit(1);
 }
 
+// One line only: the judge reads a single call, so a stray newline in an
+// edit should fail here rather than split the prediction in two.
+if (CALL.includes('\n')) {
+  console.error('entry.txt must be a single line');
+  process.exit(1);
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 const entryPath = join(OUTPUT_DIR, 'entry.txt');
 writeFileSync(entryPath, CALL + '\n', 'utf8');
